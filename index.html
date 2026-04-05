@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <style>
+        body {
+            background: linear-gradient(180deg, #121212 0%, #1a1a2e 100%);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .player {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            width: 320px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        .album-art {
+            width: 200px;
+            height: 200px;
+            background: #282828;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            border: 4px solid #00d2ff;
+        }
+        input[type="file"] { margin: 15px 0; font-size: 12px; }
+        .controls button {
+            background: #00d2ff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .controls button:hover { transform: scale(1.1); }
+        #track-name { font-size: 18px; margin-bottom: 20px; color: #00d2ff; }
+    </style>
+</head>
+<body>
+
+<div class="player">
+    <div class="album-art">♪</div>
+    <div id="track-name">Selecciona una canción</div>
+    <audio id="audio-player"></audio>
+    <input type="file" id="file-input" accept="audio/*">
+    <div class="controls">
+        <button onclick="togglePlay()" id="play-btn">Reproducir</button>
+    </div>
+</div>
+
+<script>
+    const audio = document.getElementById('audio-player');
+    const fileInput = document.getElementById('file-input');
+    const trackName = document.getElementById('track-name');
+    const playBtn = document.getElementById('play-btn');
+
+    fileInput.addEventListener('change', function() {
+        const file = this.files[0];
+        if (file) {
+            const url = URL.createObjectURL(file);
+            audio.src = url;
+            trackName.innerText = file.name;
+            audio.play();
+            playBtn.innerText = "Pausa";
+        }
+    });
+
+    function togglePlay() {
+        if (audio.paused) {
+            audio.play();
+            playBtn.innerText = "Pausa";
+        } else {
+            audio.pause();
+            playBtn.innerText = "Reproducir";
+        }
+    }
+</script>
+
+</body>
+</html>
